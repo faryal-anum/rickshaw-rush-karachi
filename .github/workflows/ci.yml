@@ -21,4 +21,4 @@ jobs:
           node --check src/logic.js
           node --check src/game.js
       - name: Unit tests
-        run: node --test tests/logic.test.js
+        run: node --test tests/logic.test.js tests/render-smoke.test.js
