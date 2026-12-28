@@ -372,7 +372,7 @@
         var x = side === 0 ? W * (L.ROAD_LEFT - 0.075 - t * 0.035)
                            : W * (L.ROAD_RIGHT + 0.075 + t * 0.035);
         if ((i + side) % 2 === 0) drawPalm(x, y, scale);
-        else drawBillboard(x, y, scale, (i + side * 3) % 4);
+        else drawBillboard(x, y, scale, ((i + side * 3) % 4 + 4) % 4);
       }
     }
   }
@@ -728,12 +728,12 @@
 
   var last = performance.now();
   function frame(now) {
+    requestAnimationFrame(frame); // schedule first so one bad frame never freezes the game
     var dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     if (state === "menu" || state === "over") attract(dt);
     else update(dt);
     draw();
-    requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 })();
