@@ -44,7 +44,7 @@ panel are a nod to Pakistani truck art.
 - `src/game.js` — canvas renderer (day/sunset palettes, particles, floating
   score popups, screen shake), input (keyboard, touch, drag) and WebAudio
   sound effects.
-- `tests/logic.test.js` — 12 Node tests covering the rules above.
+- `tests/` — 13 Node tests: rule coverage plus a headless render smoke test that runs real menu/playing/sunset frames.
 
 ## Run locally
 
@@ -59,7 +59,7 @@ python3 -m http.server 8000
 Run the tests (Node 18+):
 
 ```bash
-node --test tests/logic.test.js
+node --test tests/logic.test.js tests/render-smoke.test.js
 ```
 
 ## Project layout
