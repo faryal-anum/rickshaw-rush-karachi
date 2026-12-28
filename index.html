@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rickshaw Rush — Karachi Traffic Game</title>
+<meta name="description" content="A playable browser game: weave a truck-art rickshaw through Karachi traffic, collect chai, chain near misses and chase the high score. Pure HTML canvas and JavaScript, no build step.">
+<meta property="og:title" content="Rickshaw Rush — Karachi Traffic Game">
+<meta property="og:description" content="Weave a truck-art rickshaw through Karachi traffic. Collect chai, chain near misses, beat the high score. Play instantly in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230e7a5f'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle'%3E%F0%9F%9B%BA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🛺</span>
+      <div>
+        <h1>Rickshaw Rush</h1>
+        <p>Karachi traffic, truck art and chai — how far can you get?</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="themeBtn" type="button" aria-pressed="false">🌇 Sunset</button>
+      <button id="soundBtn" type="button" aria-pressed="false">🔇 Sound off</button>
+      <a class="repo-link" href="https://github.com/faryal-anum/rickshaw-rush-karachi" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </header>
+
+  <section class="stage" aria-label="Rickshaw Rush game">
+    <canvas id="game" width="960" height="600" tabindex="0"
+      aria-label="Game canvas. Use left and right arrow keys or A and D to steer, Shift to boost, Space to pause."></canvas>
+
+    <div id="overlay" class="overlay">
+      <div class="card">
+        <p class="eyebrow">A playable canvas game · no install</p>
+        <h2 id="overlayTitle">Ready to ride?</h2>
+        <p id="overlayText">Weave through cars, buses and decorated trucks.
+          Grab <strong>coins</strong> and <strong>chai</strong>, slip past traffic for
+          <strong>near-miss combos</strong>, and pick up a shield before the road gets busy.</p>
+        <ul class="keys">
+          <li><kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd> steer</li>
+          <li><kbd>Shift</kbd> boost</li>
+          <li><kbd>Space</kbd> pause</li>
+          <li>Touch: drag or hold the on-screen buttons</li>
+        </ul>
+        <button id="startBtn" type="button" class="primary">▶ Start ride</button>
+        <p class="best" id="bestLine"></p>
+      </div>
+    </div>
+
+    <div class="touch-controls" aria-hidden="false">
+      <button id="leftBtn" type="button" aria-label="Steer left">◀</button>
+      <button id="boostBtn" type="button" aria-label="Boost">BOOST</button>
+      <button id="rightBtn" type="button" aria-label="Steer right">▶</button>
+    </div>
+  </section>
+
+  <section class="how">
+    <article>
+      <h3>🛺 Truck-art rickshaw</h3>
+      <p>Every vehicle is drawn in code on canvas — decorated trucks, buses, rival rickshaws and a skyline with a clock tower, palms and billboards.</p>
+    </article>
+    <article>
+      <h3>☕ Chai &amp; combos</h3>
+      <p>Coins score 10, chai 25, and a clean near miss 40 — multiplied by a combo that grows up to ×8 the braver you drive.</p>
+    </article>
+    <article>
+      <h3>🧪 Tested logic</h3>
+      <p>Spawning, collisions, difficulty and scoring live in a pure module covered by Node tests, so the road never walls you in unfairly.</p>
+    </article>
+  </section>
+
+  <footer>
+    <p>Built with vanilla HTML, CSS and JavaScript by
+      <a href="https://github.com/faryal-anum" target="_blank" rel="noopener">Faryal Anum</a> —
+      Software Engineer &amp; Graphic Designer. High score is stored only in your browser.</p>
+  </footer>
+</main>
+<script src="src/logic.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
